@@ -1,0 +1,13 @@
+import 'dotenv/config';
+import app from './app.js';
+import sequelize from './config/database.js';
+import './modules/auth/user.model.js';
+import './modules/category/category.model.js';
+import './modules/politician/politician.model.js';
+import './modules/proposal/proposal.model.js';
+import './modules/comment/comment.model.js';
+import './modules/proposal/favorite.model.js';
+import './modules/comment/note.model.js';
+const port = process.env.PORT || 3000;
+await sequelize.sync({ alter: true });
+app.listen(port, () => console.log(`CivicWatch rodando em http://localhost:${port}`));

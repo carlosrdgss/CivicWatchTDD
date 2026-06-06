@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "CivicWatch API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "Register Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Administrador CivicWatch\", \"email\": \"admin@civicwatch.com\", \"password\": \"12345678\", \"confirmPassword\": \"12345678\", \"role\": \"admin\"}"
+        },
+        "url": "http://localhost:3000/api/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@civicwatch.com\", \"password\": \"12345678\"}"
+        },
+        "url": "http://localhost:3000/api/auth/login"
+      }
+    }
+  ]
+}
